@@ -6,27 +6,27 @@ import gsap from "gsap";
 const steps = [
   {
     number: "01",
-    title: "Аналитика",
-    description: "Разбираем вашу задачу, изучаем рынок и конкурентов. Формируем четкое ТЗ.",
-    duration: "1-2 дня",
+    title: "Analytics",
+    description: "We break down your task, study the market and competitors. We create a clear brief.",
+    duration: "1-2 days",
   },
   {
     number: "02",
-    title: "Дизайн",
-    description: "Создаем уникальный визуальный язык. Прототипы, анимации, 3D-концепты.",
-    duration: "2-3 дня",
+    title: "Design",
+    description: "We create a unique visual language. Prototypes, animations, 3D concepts.",
+    duration: "2-3 days",
   },
   {
     number: "03",
-    title: "Разработка",
-    description: "Пишем чистый код. Итерации, тесты, оптимизация. Без технического долга.",
-    duration: "3-14 дней",
+    title: "Development",
+    description: "We write clean code. Iterations, tests, optimization. Zero technical debt.",
+    duration: "3-14 days",
   },
   {
     number: "04",
-    title: "Запуск",
-    description: "Деплой, мониторинг, поддержка. Ваш продукт работает и приносит результат.",
-    duration: "1 день",
+    title: "Launch",
+    description: "Deployment, monitoring, support. Your product works and delivers results.",
+    duration: "1 day",
   },
 ];
 
@@ -65,10 +65,10 @@ export default function ProcessSection() {
         {/* Header */}
         <div className="text-center mb-20">
           <span className="text-xs font-mono tracking-[0.5em] text-[#c9a55c] uppercase block mb-4">
-            Процесс
+            Process
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-            Как мы <span className="text-gradient">работаем</span>
+            How we <span className="text-gradient">work</span>
           </h2>
         </div>
 

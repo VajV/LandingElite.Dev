@@ -31,16 +31,16 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-8 text-sm tracking-widest uppercase text-gray-400">
           <a href="#services" className="hover:text-[#c9a55c] transition-colors duration-300">
-            Услуги
+            Services
           </a>
           <a href="#cta" className="hover:text-[#c9a55c] transition-colors duration-300">
-            Контакт
+            Contact
           </a>
           <a
             href="#cta"
             className="px-6 py-2.5 border border-[#c9a55c]/40 text-[#c9a55c] rounded-full hover:bg-[#c9a55c] hover:text-black transition-all duration-300 tracking-wider"
           >
-            Заказать
+            Get Started
           </a>
         </div>
       </div>

@@ -7,7 +7,7 @@ export type LeadValidationInput = {
 const repeatedCharsPattern = /(.)\1{5,}/;
 const hasLetterPattern = /[a-zа-яё]/i;
 const contactPattern = /^(@[a-z0-9_]{4,32}|\+?[0-9][0-9\s()\-]{7,}|[^\s@]+@[^\s@]+\.[^\s@]+)$/i;
-const spamWordsPattern = /(https?:\/\/|www\.|казино|ставки|крипта|crypto|viagra|xxx)/i;
+const spamWordsPattern = /(https?:\/\/|www\.|casino|betting|crypto|viagra|xxx)/i;
 
 function normalize(value: string) {
   return value.trim().replace(/\s+/g, " ");
@@ -29,31 +29,31 @@ export function validateLead(input: LeadValidationInput) {
   const message = normalize(input.message);
 
   if (!name || !contact || !message) {
-    return "Заполните имя, контакт и сообщение.";
+    return "Please fill in your name, contact, and message.";
   }
 
   if (name.length < 2 || name.length > 60 || !hasLetterPattern.test(name) || repeatedCharsPattern.test(name)) {
-    return "Укажите корректное имя.";
+    return "Please enter a valid name.";
   }
 
   if (!contactPattern.test(contact)) {
-    return "Укажите корректный контакт: Telegram, телефон или email.";
+    return "Please enter a valid contact: Telegram, phone, or email.";
   }
 
   if (message.length < 20) {
-    return "Опишите задачу подробнее: минимум 20 символов.";
+    return "Please describe your task in more detail: minimum 20 characters.";
   }
 
   if (message.length > 1000) {
-    return "Сообщение слишком длинное. Сократите текст до 1000 символов.";
+    return "Message is too long. Please shorten it to 1000 characters.";
   }
 
   if (!hasLetterPattern.test(message) || !hasEnoughUniqueCharacters(message)) {
-    return "Сообщение должно содержать осмысленное описание задачи.";
+    return "The message must contain a meaningful task description.";
   }
 
   if (repeatedCharsPattern.test(message) || hasTooManyDigits(message) || spamWordsPattern.test(message)) {
-    return "Сообщение похоже на спам. Опишите задачу обычным текстом.";
+    return "The message looks like spam. Please describe your task in plain text.";
   }
 
   return null;

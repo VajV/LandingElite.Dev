@@ -6,72 +6,72 @@ import gsap from "gsap";
 const services = [
   {
     icon: "🤖",
-    title: "AI-Сотрудник 24/7",
-    subtitle: "Телеграм-бот с базой знаний и AI",
-    description: "«Заменяет 3-х менеджеров, не спит и продает сам»",
+    title: "AI Employee 24/7",
+    subtitle: "Telegram bot with knowledge base and AI",
+    description: "\"Replaces 3 managers, never sleeps, and sells on its own\"",
     accent: "from-amber-500/20 to-yellow-600/20",
     borderAccent: "hover:border-amber-500/40",
     tag: "AI",
     details: [
-      "Telegram-бот принимает обращения, отвечает по базе знаний и квалифицирует клиентов.",
-      "Подходит для поддержки, продаж, консультаций и первичной обработки заявок.",
-      "Можно подключить CRM, Google Sheets, Supabase и уведомления менеджерам.",
+      "Telegram bot accepts inquiries, responds using the knowledge base, and qualifies clients.",
+      "Suitable for support, sales, consulting, and initial lead processing.",
+      "Can integrate with CRM, Google Sheets, Supabase, and manager notifications.",
     ],
   },
   {
     icon: "✨",
     title: "Interactive Landing",
-    subtitle: "Сайт с GSAP анимациями и 3D",
-    description: "«Ваш бренд, который невозможно забыть за 5 секунд»",
+    subtitle: "Website with GSAP animations and 3D",
+    description: "\"Your brand that's impossible to forget in 5 seconds\"",
     accent: "from-purple-500/20 to-violet-600/20",
     borderAccent: "hover:border-purple-500/40",
     tag: "WEB",
     details: [
-      "Лендинг с премиальным визуалом, анимациями, адаптивом и формой заявок.",
-      "Подходит для упаковки услуги, запуска рекламы и презентации продукта.",
-      "Можно подключить Telegram, Supabase, аналитику и быстрый деплой на Vercel.",
+      "Landing page with premium visuals, animations, responsive design, and lead forms.",
+      "Perfect for service packaging, ad launches, and product presentations.",
+      "Can integrate with Telegram, Supabase, analytics, and quick deploy on Vercel.",
     ],
   },
   {
     icon: "⚙️",
-    title: "Web-Комбайн",
-    subtitle: "Сайт + Оплата + CRM",
-    description: "«Полностью автоматизированный бизнес в одном окне»",
+    title: "Web Powerhouse",
+    subtitle: "Website + Payments + CRM",
+    description: "\"Fully automated business in one window\"",
     accent: "from-emerald-500/20 to-green-600/20",
     borderAccent: "hover:border-emerald-500/40",
     tag: "FULL",
     details: [
-      "Сайт, заявки, база данных, оплата и базовая CRM-логика в одном проекте.",
-      "Подходит для услуг, онлайн-записей, консультаций и небольших внутренних систем.",
-      "Можно добавить админку, статусы заявок, роли, уведомления и интеграции.",
+      "Website, leads, database, payments, and basic CRM logic in one project.",
+      "Suitable for services, online bookings, consulting, and small internal systems.",
+      "Can add admin panel, lead statuses, roles, notifications, and integrations.",
     ],
   },
   {
     icon: "📝",
     title: "AI Content Factory",
-    subtitle: "Система авто-постинга и генерации",
-    description: "«Год контента за 10 минут вашего времени»",
+    subtitle: "Auto-posting and generation system",
+    description: "\"A year of content in 10 minutes of your time\"",
     accent: "from-cyan-500/20 to-blue-600/20",
     borderAccent: "hover:border-cyan-500/40",
     tag: "AI",
     details: [
-      "Система генерации контента для Telegram, VK, Instagram и других площадок.",
-      "Помогает быстро создавать посты, идеи, сценарии, описания и контент-планы.",
-      "Можно настроить авто-публикацию, согласование и хранение контента.",
+      "Content generation system for Telegram, VK, Instagram, and other platforms.",
+      "Helps quickly create posts, ideas, scripts, descriptions, and content plans.",
+      "Can set up auto-publishing, approval workflows, and content storage.",
     ],
   },
   {
     icon: "🚀",
     title: "MVP Express",
-    subtitle: "Мобильное приложение за 7 дней",
-    description: "«Быстрый запуск вашей идеи в AppStore и Google Play»",
+    subtitle: "Mobile app in 7 days",
+    description: "\"Fast launch of your idea on AppStore and Google Play\"",
     accent: "from-rose-500/20 to-pink-600/20",
     borderAccent: "hover:border-rose-500/40",
     tag: "APP",
     details: [
-      "Быстрая сборка первой версии продукта для проверки идеи на реальных пользователях.",
-      "Подходит для стартапов, внутренних инструментов, приложений и сервисов.",
-      "Фокус на запуске, понятном пользовательском сценарии и минимальном наборе функций.",
+      "Quick assembly of the first product version to test the idea on real users.",
+      "Suitable for startups, internal tools, applications, and services.",
+      "Focus on launch, clear user scenario, and minimum feature set.",
     ],
   },
 ];
@@ -251,7 +251,7 @@ function ServiceCard({
           onClick={() => onDetails(service)}
           className="mt-6 flex items-center gap-2 text-[#c9a55c] opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-x-0 group-hover:translate-x-2 transform"
         >
-          <span className="text-xs font-mono tracking-wider">ПОДРОБНЕЕ</span>
+          <span className="text-xs font-mono tracking-wider">LEARN MORE</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
@@ -318,15 +318,15 @@ export default function ServicesGrid() {
         {/* Section header */}
         <div ref={headingRef} className="text-center mb-20">
           <span className="text-xs font-mono tracking-[0.5em] text-[#c9a55c] uppercase block mb-4">
-            Что мы делаем
+            What we do
           </span>
           <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tight mb-6">
-            Наши{" "}
-            <span className="text-gradient">услуги</span>
+            Our{" "}
+            <span className="text-gradient">services</span>
           </h2>
           <p className="text-gray-500 max-w-xl mx-auto text-lg">
-            Каждое решение — это продукт, который приносит результат.
-            Без шаблонов. Без компромиссов.
+            Every solution is a product that delivers results.
+            No templates. No compromises.
           </p>
         </div>
 
@@ -348,7 +348,7 @@ export default function ServicesGrid() {
               onClick={() => setSelectedService(null)}
               className="absolute top-5 right-5 text-gray-500 hover:text-white transition-colors"
             >
-              Закрыть
+              Close
             </button>
             <div className="text-5xl mb-6">{selectedService.icon}</div>
             <span className="text-xs font-mono tracking-[0.3em] text-[#c9a55c] uppercase">
@@ -371,7 +371,7 @@ export default function ServicesGrid() {
               onClick={() => handleSelectService(selectedService)}
               className="w-full md:w-auto px-8 py-4 bg-[#c9a55c] text-black font-bold text-sm tracking-[0.2em] uppercase rounded-xl hover:shadow-[0_0_40px_rgba(201,165,92,0.35)] transition-all duration-300"
             >
-              Выбрать услугу
+              Select Service
             </button>
           </div>
         </div>

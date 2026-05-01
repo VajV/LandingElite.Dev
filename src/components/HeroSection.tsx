@@ -78,12 +78,12 @@ export default function HeroSection() {
           ref={headlineRef}
           className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white leading-[0.95] tracking-tighter mb-8"
         >
-          Создаем{" "}
-          <span className="text-gradient">продукты</span>
+          We build{" "}
+          <span className="text-gradient">products</span>
           <br />
-          которые{" "}
+          that are{" "}
           <span className="relative inline-block">
-            невозможно
+            impossible
             <svg
               className="absolute -bottom-2 left-0 w-full"
               viewBox="0 0 300 12"
@@ -97,7 +97,7 @@ export default function HeroSection() {
               />
             </svg>
           </span>{" "}
-          забыть
+          to forget
         </h1>
 
         {/* Sub */}
@@ -105,8 +105,8 @@ export default function HeroSection() {
           ref={subRef}
           className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed"
         >
-          AI-автоматизация, интерактивные веб-приложения и мобильные решения
-          для бизнеса, который хочет быть первым.
+          AI automation, interactive web applications, and mobile solutions
+          for businesses that want to be first.
         </p>
 
         {/* CTA */}
@@ -115,14 +115,14 @@ export default function HeroSection() {
             href="#cta"
             className="group relative px-10 py-4 bg-[#c9a55c] text-black font-bold text-sm tracking-[0.2em] uppercase rounded-full overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(201,165,92,0.4)]"
           >
-            <span className="relative z-10">Обсудить проект</span>
+            <span className="relative z-10">Discuss Your Project</span>
             <div className="absolute inset-0 bg-gradient-to-r from-[#e0c67a] to-[#c9a55c] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </a>
           <a
             href="#services"
             className="px-10 py-4 border border-white/10 text-white font-medium text-sm tracking-[0.2em] uppercase rounded-full hover:border-[#c9a55c]/30 hover:text-[#c9a55c] transition-all duration-300"
           >
-            Наши услуги
+            Our Services
           </a>
         </div>
       </div>
