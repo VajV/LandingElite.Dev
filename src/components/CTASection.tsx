@@ -51,7 +51,7 @@ export default function CTASection() {
 
     if (Date.now() - lastSubmitAt < 30_000) {
       setSubmitStatus("error");
-      setSubmitMessage("Повторную заявку можно отправить через 30 секунд.");
+      setSubmitMessage("You can submit another request in 30 seconds.");
       return;
     }
 
@@ -75,16 +75,16 @@ export default function CTASection() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Не удалось отправить заявку.");
+        throw new Error(result.message || "Failed to submit the request.");
       }
 
       setFormData({ name: "", contact: "", message: "", service: "" });
       setLastSubmitAt(Date.now());
       setSubmitStatus("success");
-      setSubmitMessage("Спасибо! Заявка отправлена. Я получил ваши данные и скоро свяжусь с вами.");
+      setSubmitMessage("Thank you! Your request has been submitted. We received your details and will contact you soon.");
     } catch (error) {
       setSubmitStatus("error");
-      setSubmitMessage(error instanceof Error ? error.message : "Не удалось отправить заявку.");
+      setSubmitMessage(error instanceof Error ? error.message : "Failed to submit the request.");
     } finally {
       setIsSubmitting(false);
     }
@@ -107,18 +107,18 @@ export default function CTASection() {
         <div className="text-center mb-16">
           <div className="cta-animate opacity-0">
             <span className="text-xs font-mono tracking-[0.5em] text-[#c9a55c] uppercase block mb-4">
-              Начнем сотрудничество
+              Let's collaborate
             </span>
           </div>
           <h2 className="cta-animate opacity-0 text-4xl md:text-6xl font-bold text-white tracking-tight mb-6">
-            Готовы{" "}
-            <span className="text-gradient">масштабировать</span>
+            Ready to{" "}
+            <span className="text-gradient">scale</span>
             <br />
-            ваш бизнес?
+            your business?
           </h2>
           <p className="cta-animate opacity-0 text-gray-500 max-w-xl mx-auto text-lg">
-            Оставьте заявку — мы свяжемся в течение 30 минут и предложим решение,
-            которое изменит ваш бизнес.
+            Submit a request — we'll get back to you within 30 minutes and offer a solution
+            that will transform your business.
           </p>
         </div>
 
@@ -132,25 +132,25 @@ export default function CTASection() {
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div>
                 <label className="block text-xs font-mono tracking-[0.2em] text-gray-500 uppercase mb-3">
-                  Имя
+                  Name
                 </label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Как к вам обращаться"
+                  placeholder="Your name"
                   className="w-full bg-[#0a0a0a] border border-white/5 rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:border-[#c9a55c]/40 focus:outline-none focus:ring-1 focus:ring-[#c9a55c]/20 transition-all duration-300"
                 />
               </div>
               <div>
                 <label className="block text-xs font-mono tracking-[0.2em] text-gray-500 uppercase mb-3">
-                  Контакт
+                  Contact
                 </label>
                 <input
                   type="text"
                   value={formData.contact}
                   onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                  placeholder="Telegram / Email / Телефон"
+                  placeholder="Telegram / Email / Phone"
                   className="w-full bg-[#0a0a0a] border border-white/5 rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:border-[#c9a55c]/40 focus:outline-none focus:ring-1 focus:ring-[#c9a55c]/20 transition-all duration-300"
                 />
               </div>
@@ -158,11 +158,11 @@ export default function CTASection() {
 
             <div className="mb-6">
               <label className="block text-xs font-mono tracking-[0.2em] text-gray-500 uppercase mb-3">
-                Услуга
+                Service
               </label>
               <input
                 type="text"
-                value={formData.service || "Выберите услугу через блок выше или опишите в сообщении"}
+                value={formData.service || "Select a service above or describe it in your message"}
                 readOnly
                 className="w-full bg-[#0a0a0a] border border-white/5 rounded-xl px-5 py-4 text-gray-400 placeholder-gray-600 focus:outline-none transition-all duration-300"
               />
@@ -170,12 +170,12 @@ export default function CTASection() {
 
             <div className="mb-8">
               <label className="block text-xs font-mono tracking-[0.2em] text-gray-500 uppercase mb-3">
-                Сообщение
+                Message
               </label>
               <textarea
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Расскажите о вашем проекте..."
+                placeholder="Tell us about your project..."
                 rows={4}
                 className="w-full bg-[#0a0a0a] border border-white/5 rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:border-[#c9a55c]/40 focus:outline-none focus:ring-1 focus:ring-[#c9a55c]/20 transition-all duration-300 resize-none"
               />
@@ -188,7 +188,7 @@ export default function CTASection() {
               className="group relative w-full md:w-auto px-12 py-4 bg-[#c9a55c] text-black font-bold text-sm tracking-[0.2em] uppercase rounded-xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_50px_rgba(201,165,92,0.4)]"
             >
               <span className="relative z-10">
-                {isSubmitting ? "Отправляем..." : "Отправить заявку"}
+                {isSubmitting ? "Submitting..." : "Submit Request"}
               </span>
               <div className="absolute inset-0 bg-gradient-to-r from-[#e0c67a] to-[#c9a55c] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
@@ -204,14 +204,14 @@ export default function CTASection() {
                 <p>{submitMessage}</p>
                 {submitStatus === "success" && (
                   <p className="mt-2 text-xs text-gray-500">
-                    Следующий шаг — я уточню детали проекта и предложу оптимальный формат работы.
+                    Next step — we'll clarify project details and suggest the optimal workflow.
                   </p>
                 )}
               </div>
             )}
 
             <p className="mt-4 text-xs text-gray-600 font-mono">
-              * Мы свяжемся с вами в течение 30 минут в рабочее время
+              * We'll get back to you within 30 minutes during business hours
             </p>
           </div>
         </div>
@@ -219,10 +219,10 @@ export default function CTASection() {
         {/* Trust badges */}
         <div className="cta-animate opacity-0 mt-16 flex flex-wrap items-center justify-center gap-8 md:gap-16">
           {[
-            { value: "50+", label: "Проектов" },
-            { value: "24/7", label: "Поддержка" },
-            { value: "7 дней", label: "MVP срок" },
-            { value: "100%", label: "Конфиденциально" },
+            { value: "50+", label: "Projects" },
+            { value: "24/7", label: "Support" },
+            { value: "7 days", label: "MVP Timeline" },
+            { value: "100%", label: "Confidential" },
           ].map((stat, i) => (
             <div key={i} className="text-center">
               <div className="text-2xl font-bold text-[#c9a55c] mb-1">

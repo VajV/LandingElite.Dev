@@ -1,8 +1,8 @@
 # ELITE.DEV Landing
 
-Премиальный лендинг агентства с формой заявок, отправкой уведомлений в Telegram и сохранением лидов в Supabase.
+Premium agency landing page with a lead form, Telegram notifications, and lead storage in Supabase.
 
-## Стек
+## Tech Stack
 
 - Next.js 15
 - React 19
@@ -13,22 +13,22 @@
 - Telegram Bot API
 - Supabase REST API
 
-## Запуск локально
+## Running Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Сайт откроется на:
+The site will open at:
 
 ```text
 http://localhost:3000
 ```
 
-## Переменные окружения
+## Environment Variables
 
-Создай файл `.env.local` в корне проекта и заполни значения:
+Create a `.env.local` file in the project root and fill in the values:
 
 ```env
 TELEGRAM_BOT_TOKEN=
@@ -37,24 +37,24 @@ SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
 ```
 
-После изменения `.env.local` нужно перезапустить dev-сервер.
+After changing `.env.local`, restart the dev server.
 
 ## Telegram
 
-Заявки отправляются через API route:
+Lead submissions are sent via an API route:
 
 ```text
 POST /api/leads
 ```
 
-Нужны:
+Required:
 
-- `TELEGRAM_BOT_TOKEN` — токен бота из BotFather
-- `TELEGRAM_CHAT_ID` — ID пользователя или группы, куда приходят заявки
+- `TELEGRAM_BOT_TOKEN` — bot token from BotFather
+- `TELEGRAM_CHAT_ID` — user or group ID where submissions are delivered
 
 ## Supabase
 
-Создай таблицу `leads` через SQL Editor:
+Create the `leads` table via SQL Editor:
 
 ```sql
 create table if not exists leads (
@@ -69,44 +69,44 @@ create table if not exists leads (
 );
 ```
 
-Если таблица уже создана без поля `service`, выполни:
+If the table was already created without the `service` column, run:
 
 ```sql
 alter table leads
 add column if not exists service text;
 ```
 
-## Как работает заявка
+## How Lead Submission Works
 
-1. Пользователь выбирает услугу в блоке услуг.
-2. Открывается модальное окно с подробным описанием.
-3. После выбора услуга подставляется в форму.
-4. Форма отправляет данные в `/api/leads`.
-5. API сохраняет заявку в Supabase.
-6. API отправляет уведомление в Telegram.
+1. The user selects a service in the services section.
+2. A modal window opens with a detailed description.
+3. After selection, the service is populated in the form.
+4. The form submits data to `/api/leads`.
+5. The API saves the lead in Supabase.
+6. The API sends a notification to Telegram.
 
-## Антиспам
+## Anti-Spam
 
-На сервере включено ограничение:
+Server-side rate limiting is enabled:
 
 ```text
-1 заявка с одного IP раз в 30 секунд
+1 submission per IP every 30 seconds
 ```
 
-На клиенте также есть локальная блокировка повторной отправки на 30 секунд.
+Client-side also has a local resubmission block for 30 seconds.
 
-## Деплой на Vercel
+## Deploying to Vercel
 
-1. Залей проект в GitHub.
-2. Создай проект на Vercel.
-3. Добавь env-переменные в Vercel Project Settings.
-4. Запусти деплой.
-5. Проверь отправку заявки на production-домене.
+1. Push the project to GitHub.
+2. Create a project on Vercel.
+3. Add env variables in Vercel Project Settings.
+4. Run the deployment.
+5. Verify lead submission on the production domain.
 
-## Что заменить перед передачей клиенту
+## What to Replace Before Handing Off to a Client
 
-- Реальные ссылки Instagram/VK/GitHub в `Footer.tsx`
-- Тексты услуг в `ServicesGrid.tsx`
-- Telegram bot token и chat id
-- Supabase project URL и secret key
-- Домен и SEO-метаданные
+- Real Instagram/VK/GitHub links in `Footer.tsx`
+- Service texts in `ServicesGrid.tsx`
+- Telegram bot token and chat id
+- Supabase project URL and secret key
+- Domain and SEO metadata

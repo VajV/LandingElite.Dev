@@ -40,7 +40,7 @@ export async function POST(request: Request) {
 
   if (lastAttempt && now - lastAttempt < RATE_LIMIT_MS) {
     return NextResponse.json(
-      { message: "Заявку можно отправлять не чаще одного раза в 30 секунд" },
+      { message: "You can only submit a request once every 30 seconds" },
       { status: 429 }
     );
   }
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
   const name = payload.name?.trim() ?? "";
   const contact = payload.contact?.trim() ?? "";
   const message = payload.message?.trim() ?? "";
-  const service = payload.service?.trim() ?? "Не выбрана";
+  const service = payload.service?.trim() ?? "Not selected";
 
   const validationError = validateLead({ name, contact, message });
 
@@ -91,19 +91,19 @@ export async function POST(request: Request) {
 
     if (!supabaseResponse.ok) {
       return NextResponse.json(
-        { message: "Не удалось сохранить заявку в базе" },
+        { message: "Failed to save the request to the database" },
         { status: 502 }
       );
     }
   }
 
   const text = [
-    "<b>Новая заявка с сайта ELITE.DEV</b>",
+    "<b>New request from ELITE.DEV website</b>",
     "",
-    `<b>Услуга:</b> ${escapeHtml(service)}`,
-    `<b>Имя:</b> ${escapeHtml(name)}`,
-    `<b>Контакт:</b> ${escapeHtml(contact)}`,
-    `<b>Сообщение:</b> ${escapeHtml(message)}`,
+    `<b>Service:</b> ${escapeHtml(service)}`,
+    `<b>Name:</b> ${escapeHtml(name)}`,
+    `<b>Contact:</b> ${escapeHtml(contact)}`,
+    `<b>Message:</b> ${escapeHtml(message)}`,
   ].join("\n");
 
   const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
@@ -118,12 +118,12 @@ export async function POST(request: Request) {
 
   if (!response.ok) {
     return NextResponse.json(
-      { message: "Не удалось отправить заявку" },
+      { message: "Failed to submit the request" },
       { status: 502 }
     );
   }
 
   leadAttempts.set(ip, now);
 
-  return NextResponse.json({ message: "Заявка отправлена" });
+  return NextResponse.json({ message: "Request submitted successfully" });
 }
